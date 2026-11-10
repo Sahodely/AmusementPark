@@ -9,8 +9,19 @@ public class DrawPanel extends JPanel {
     private static final int SCENE_WIDTH = 800;
     private static final int SCENE_HEIGHT = 600;
 
+    private final FerrisWheel ferrisWheel =
+            new FerrisWheel(235, 260, 125);
+
     public DrawPanel() {
         setBackground(new Color(180, 220, 250));
+
+        // Таймер для непрерывной анимации
+        Timer timer = new Timer(40, e -> {
+            ferrisWheel.update();
+            repaint();
+        });
+
+        timer.start();
     }
 
     @Override
@@ -46,6 +57,8 @@ public class DrawPanel extends JPanel {
         drawPath(g2);
         drawSun(g2);
         drawTrees(g2);
+
+        ferrisWheel.draw(g2);
 
         g2.dispose();
     }
