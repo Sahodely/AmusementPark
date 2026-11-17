@@ -12,12 +12,16 @@ public class DrawPanel extends JPanel {
     private final FerrisWheel ferrisWheel =
             new FerrisWheel(235, 260, 125);
 
+    private final Carousel carousel =
+            new Carousel(590, 420);
+
     public DrawPanel() {
         setBackground(new Color(180, 220, 250));
 
         // Таймер для непрерывной анимации
         Timer timer = new Timer(40, e -> {
             ferrisWheel.update();
+            carousel.update();
             repaint();
         });
 
@@ -59,6 +63,7 @@ public class DrawPanel extends JPanel {
         drawTrees(g2);
 
         ferrisWheel.draw(g2);
+        carousel.draw(g2);
 
         g2.dispose();
     }
