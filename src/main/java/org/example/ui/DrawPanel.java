@@ -15,6 +15,9 @@ public class DrawPanel extends JPanel {
     private final Carousel carousel =
             new Carousel(590, 420);
 
+    private final Fountain fountain =
+            new Fountain(400, 510);
+
     public DrawPanel() {
         setBackground(new Color(180, 220, 250));
 
@@ -22,6 +25,7 @@ public class DrawPanel extends JPanel {
         Timer timer = new Timer(40, e -> {
             ferrisWheel.update();
             carousel.update();
+            fountain.update();
             repaint();
         });
 
@@ -64,6 +68,7 @@ public class DrawPanel extends JPanel {
 
         ferrisWheel.draw(g2);
         carousel.draw(g2);
+        fountain.draw(g2);
 
         g2.dispose();
     }
