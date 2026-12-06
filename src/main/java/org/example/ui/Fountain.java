@@ -68,21 +68,21 @@ public class Fountain implements Drawable {
     private void drawWater(Graphics2D g2) {
         g2.setColor(new Color(70, 165, 240));
 
-        // Несколько струй воды в разных направлениях
         for (int stream = -2; stream <= 2; stream++) {
 
             for (int i = 0; i < DROP_COUNT; i++) {
 
                 double t = (time + i / (double) DROP_COUNT) % 1;
 
-                int dropX = x + (int) (stream * 18 * t);
+                int dropX = x + (int) (stream * 36 * t);
 
                 int dropY = y - 65 + (int) (
-                        -90 * t + 155 * t * t
+                        -250 * t + 315 * t * t
                 );
 
                 g2.fillOval(dropX - 2, dropY - 2, 5, 5);
             }
         }
     }
+
 }
